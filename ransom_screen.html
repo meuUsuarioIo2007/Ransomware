@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HACKED BY LIL </title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            color: #00FF41;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+        .hacked-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            padding: 10px;
+        }
+        h1 {
+            font-size: 3rem;
+            text-shadow: 0 0 10px #00FF41, 0 0 20px #00FF41;
+            margin: 0;
+        }
+        p {
+            font-size: 1rem;
+            max-width: 800px;
+            line-height: 1.5;
+        }
+        .payment-info {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 800px;
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #00FF41;
+            background-color: rgba(0, 255, 65, 0.05);
+        }
+        .timer, .ransom-amount {
+            text-align: center;
+        }
+        .timer p, .ransom-amount p {
+            font-size: 1rem;
+            margin: 0 0 10px 0;
+            text-decoration: underline;
+        }
+        .timer span, .ransom-amount span {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 8px #00FF41;
+        }
+        .payment-methods {
+            border: 1px solid #FF0000;
+            background-color: rgba(255, 0, 0, 0.05);
+            padding: 15px;
+            margin-top: 20px;
+            max-width: 800px;
+            width: 100%;
+        }
+        .payment-methods h3 {
+            font-size: 1.4rem;
+            color: #FF0000;
+            text-shadow: 0 0 8px #FF0000;
+            margin-top: 0;
+            text-decoration: underline;
+        }
+        .payment-methods .method {
+            margin-top: 15px;
+            text-align: left;
+            padding-left: 20px;
+        }
+        .payment-methods .method h4 {
+            margin: 5px 0;
+            font-size: 1.1rem;
+            color: #00FF41;
+        }
+        .payment-methods .method span, .payment-methods .method p {
+            font-size: 1rem;
+            color: #fff;
+            word-break: break-all;
+        }
+        .input-group {
+            margin-top: 20px;
+        }
+        input[type="password"] {
+            padding: 10px;
+            font-size: 1rem;
+            background-color: #111;
+            border: 1px solid #00FF41;
+            color: #00FF41;
+            width: 300px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            background-color: #00FF41;
+            border: none;
+            color: #000;
+            cursor: pointer;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #fff;
+        }
+        #background-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            color: rgba(0, 255, 65, 0.1);
+            font-size: 12px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="background-text"></div>
+
+    <div class="hacked-container">
+        <h1>SEUS ARQUIVOS FORAM SEQUESTRADOS</h1>
+        <p>
+            Todos os seus documentos, fotos e bancos de dados foram bloqueados. A única forma de os recuperar é com uma chave de descriptografia privada.
+        </p>
+        
+        <div class="payment-info">
+            <div class="timer">
+                <p>Tempo Restante:</p>
+                <span id="countdown">72:00:00</span>
+            </div>
+            <div class="ransom-amount">
+                <p>Valor do Resgate:</p>
+                <span id="amount">150,000.00 Kz</span>
+            </div>
+        </div>
+
+        <div class="payment-methods">
+            <h3>Instruções de Pagamento</h3>
+            <p>Para receber a chave, transfira o valor exato para uma das contas abaixo. Se o tempo esgotar, seus arquivos serão perdidos para sempre.</p>
+            <div class="method">
+                <h4>PayPal:</h4>
+                <span>laurindoalbertoquizembo@gmail.com</span>
+            </div>
+            <div class="method">
+                <h4>Transferência Bancária:</h4>
+                <p><strong>IBAN:</strong> AO06.0055.0000.5630.9134.1010.9</p>
+                <p><strong>Nome:</strong> LAURINDO ABEL AFONSO</p>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <input type="password" id="rescueKey" placeholder="Digite a chave de resgate aqui">
+            <button onclick="checkKey()">DESBLOQUEAR</button>
+        </div>
+    </div>
+
+    <script>
+        const correctKey = "#RansomTestSimulado**";
+        const countdownElement = document.getElementById('countdown');
+        const amountElement = document.getElementById('amount');
+        const rescueKeyInput = document.getElementById('rescueKey');
+        const unlockButton = document.querySelector('button');
+
+        let ransomAmount = 150000.00;
+        let timeLeft = 72 * 60 * 60; // 72 horas em segundos
+
+        const timerInterval = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                countdownElement.textContent = "TEMPO ESGOTADO";
+                countdownElement.style.color = "#FF0000";
+                rescueKeyInput.disabled = true;
+                unlockButton.disabled = true;
+                unlockButton.style.cursor = "not-allowed";
+                unlockButton.style.backgroundColor = "#555";
+                return;
+            }
+
+            timeLeft--;
+            ransomAmount += 0.01;
+
+            const hours = Math.floor(timeLeft / 3600);
+            const minutes = Math.floor((timeLeft % 3600) / 60);
+            const seconds = timeLeft % 60;
+
+            countdownElement.textContent = 
+                `${hours.toString().padStart(2, '0')}:` +
+                `${minutes.toString().padStart(2, '0')}:` +
+                `${seconds.toString().padStart(2, '0')}`;
+            
+            amountElement.textContent = ransomAmount.toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " Kz";
+
+        }, 1000);
+
+        function checkKey() {
+            if (rescueKeyInput.value === correctKey) {
+                alert("Chave correta! O sistema será desbloqueado.");
+                clearInterval(timerInterval);
+                if (window.pywebview && window.pywebview.api.shutdown) {
+                    window.pywebview.api.shutdown();
+                } else {
+                    document.body.innerHTML = '<h1>SISTEMA DESBLOQUEADO</h1>';
+                }
+            } else {
+                alert("Chave incorreta. Tente novamente.");
+                rescueKeyInput.value = "";
+            }
+        }
+        
+        rescueKeyInput.addEventListener('keyup', function(event) {
+            if (event.key === "Enter") {
+                checkKey();
+            }
+        });
+
+        const bgText = document.getElementById('background-text');
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&";
+        function generateRandomText() {
+            let content = '';
+            const textLength = Math.floor(window.innerWidth * window.innerHeight / 12);
+            for (let i = 0; i < textLength; i++) {
+                content += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            bgText.textContent = content;
+        }
+        generateRandomText();
+        setInterval(generateRandomText, 300);
+
+    </script>
+
+</body>
+</html>
